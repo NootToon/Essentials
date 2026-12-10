@@ -4,6 +4,7 @@ using UnityEngine;
 public class PlayerActions : MonoBehaviour
 {
     [SerializeField] private PlayerOnGround isGrounded;
+    [SerializeField] private ParticleSystem jumpParticles;
     [SerializeField] private Animator mAnimator;
     [SerializeField] private AudioSource Audio1;
     [SerializeField] private AudioSource Audio2;
@@ -39,6 +40,17 @@ public class PlayerActions : MonoBehaviour
             mAnimator.SetBool("WalkingLeft", false);
         }
 
+
+        if (Input.GetKeyDown(KeyCode.Space) && isGrounded.isGrounded)
+        {
+            Audio1.Play();
+            mAnimator.SetTrigger("Jump");
+            mAnimator.SetBool("OnGround", false);
+            isJumping = true;
+
+            if (jumpParticles != null)
+                jumpParticles.Play();
+        }
         // Simplified ground check
         if (isGrounded.isGrounded==true&&isJumping==true)
         {
@@ -47,15 +59,6 @@ public class PlayerActions : MonoBehaviour
         }
 
 
-        
-        if (Input.GetKeyDown(KeyCode.Space))
-        {
-            mAnimator.SetTrigger("Jump");  
-            Audio1.Play();
-            isJumping=true;
-            mAnimator.SetBool("OnGround", false);
-
-        }
 
 
 
